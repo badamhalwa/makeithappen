@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PrivacyMode {
+  DISCOVERABLE
+  HIDDEN
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum NotificationType {
+  MATCH
+  MESSAGE
+  SYSTEM
+}
+
+model User {
+  id              String      @id @default(uuid())
+  email           String      @unique
+  passwordHash    String
+  username        String?     @unique
+  instagramHandle String?     @unique
+  instagramId     String?     @unique
+  photo           String?
+  bio             String?
+  privacy         PrivacyMode @default(DISCOVERABLE)
+  isAdmin         Boolean     @default(false)
+  role            Role        @default(USER)
+  
+  refreshToken    String?
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  // Relationships
+  crushesSent     Crush[]     @relation("SentCrushes")
+  crushesReceived Crush[]     @relation("ReceivedCrushes")
+
+  matchesAsA      Match[]     @relation("UserA")
+  matchesAsB      Match[]     @relation("UserB")
+
+  messages        Message[]
+  notifications   Notification[]
+  
+  blockedUsers    BlockedUser[] @relation("Blocker")
+  blockedBy       BlockedUser[] @relation("Blocked")
+}
+
+model Crush {
+  id        String   @id @default(uuid())
+  fromUserId String
+  toUserId   String
+  createdAt DateTime @default(now())
+
+  fromUser  User     @relation("SentCrushes", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUser    User     @relation("ReceivedCrushes", fields: [toUserId], references: [id], onDelete: Cascade)
+
+  @@unique([fromUserId, toUserId])
+}
+
+model Match {
+  id        String    @id @default(uuid())
+  userAId   String
+  userBId   String
+  createdAt DateTime  @default(now())
+  
+  userA     User      @relation("UserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User      @relation("UserB", fields: [userBId], references: [id], onDelete: Cascade)
+
+  messages  Message[]
+
+  @@unique([userAId, userBId])
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  matchId   String
+  senderId  String
+  text      String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  sender    User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  payload   Json?
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BlockedUser {
+  id        String   @id @default(uuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+}
