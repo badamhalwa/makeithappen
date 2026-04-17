@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { API_URL } from '@/lib/config';
 import { toast } from 'sonner';
 
 export default function DiscoverPage() {
@@ -24,7 +25,7 @@ export default function DiscoverPage() {
 
     const searchUsers = async () => {
         try {
-            const res = await axios.get(`http://localhost:3001/user/search?q=${query}`, {
+            const res = await axios.get(`${API_URL}/user/search?q=${query}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setUsers(res.data);
@@ -35,7 +36,7 @@ export default function DiscoverPage() {
 
     const handleCrush = async (userId: string) => {
         try {
-            const res = await axios.post(`http://localhost:3001/crush/${userId}`, {}, {
+            const res = await axios.post(`${API_URL}/crush/${userId}`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             if (res.data.status === 'MATCH') {

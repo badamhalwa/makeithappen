@@ -7,10 +7,9 @@ import { ConfigService } from '@nestjs/config';
 export class InstagramStrategy extends PassportStrategy(Strategy, 'instagram') {
     constructor(config: ConfigService) {
         super({
-            clientID: config.get('INSTAGRAM_CLIENT_ID') || 'stub_id',
-            clientSecret: config.get('INSTAGRAM_CLIENT_SECRET') || 'stub_secret',
-            callbackURL: config.get('INSTAGRAM_CALLBACK_URL') || 'http://localhost:3001/auth/instagram/callback',
-            scope: ['user_profile'],
+            clientID: config.get<string>('INSTAGRAM_CLIENT_ID') || 'stub_id',
+            clientSecret: config.get<string>('INSTAGRAM_CLIENT_SECRET') || 'stub_secret',
+            callbackURL: config.get<string>('INSTAGRAM_CALLBACK_URL') || 'http://localhost:3001/auth/instagram/callback',
         });
     }
 

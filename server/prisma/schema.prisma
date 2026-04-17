@@ -30,6 +30,8 @@ model User {
   username        String?     @unique
   instagramHandle String?     @unique
   instagramId     String?     @unique
+  instagramUsername String?
+  phoneNumber     String?     @unique
   photo           String?
   bio             String?
   privacy         PrivacyMode @default(DISCOVERABLE)

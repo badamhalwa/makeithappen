@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { API_URL } from '@/lib/config';
 import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
 
@@ -16,14 +17,14 @@ export default function LoginPage() {
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:3001/auth/login', { email, password });
+            const res = await axios.post(`${API_URL}/auth/login`, { email, password });
             // Stub: Use token to fetch user or just store stub user if backend doesn't return user obj in login
             // Backend returns { access_token }. We need to fetch user profile.
 
             const token = res.data.access_token;
 
             // Fetch user
-            const userRes = await axios.get('http://localhost:3001/user/me', {
+            const userRes = await axios.get(`${API_URL}/user/me`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 

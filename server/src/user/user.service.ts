@@ -62,4 +62,10 @@ export class UserService {
             take: 20,
         });
     }
+    async checkUsername(username: string) {
+        const user = await this.prisma.user.findUnique({
+            where: { username },
+        });
+        return { available: !user };
+    }
 }

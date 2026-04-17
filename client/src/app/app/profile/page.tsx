@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { API_URL } from '@/lib/config';
 import { toast } from 'sonner';
 
 export default function ProfilePage() {
@@ -25,7 +26,7 @@ export default function ProfilePage() {
 
     const handleSave = async () => {
         try {
-            const res = await axios.patch('http://localhost:3001/user/me', {
+            const res = await axios.patch(`${API_URL}/user/me`, {
                 bio,
                 photo,
                 privacy,

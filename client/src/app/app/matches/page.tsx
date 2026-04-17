@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
+import { API_URL } from '@/lib/config';
 import Link from 'next/link';
 
 export default function MatchesPage() {
@@ -15,7 +16,7 @@ export default function MatchesPage() {
 
     const fetchMatches = async () => {
         try {
-            const res = await axios.get('http://localhost:3001/matches', {
+            const res = await axios.get(`${API_URL}/matches`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setMatches(res.data);
@@ -47,7 +48,22 @@ export default function MatchesPage() {
                     );
                 })}
                 {matches.length === 0 && (
-                    <p className="text-center text-muted-foreground">No matches yet. Go crush some people!</p>
+                    <div className="text-center py-20 space-y-6 animate-pulse">
+                        <div className="text-6xl">✨ 🦄 🚀</div>
+                        <h3 className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+                            The Universe is still cooking!
+                        </h3>
+                        <p className="text-xl text-gray-500 max-w-md mx-auto">
+                            No matches *yet*? That just means you are too legendary for the ordinary.
+                            <br /><br />
+                            <span className="font-bold text-foreground">Go start a fire on the Discovery page! 🔥</span>
+                        </p>
+                        <Link href="/app">
+                            <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-transform mt-4">
+                                🚀 Go Crush 'Em Needs
+                            </button>
+                        </Link>
+                    </div>
                 )}
             </div>
         </div>

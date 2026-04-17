@@ -17,4 +17,12 @@ export class UpdateUserDto {
     @IsOptional()
     @IsEnum(PrivacyMode)
     privacy?: PrivacyMode;
+
+    @IsOptional()
+    @IsString()
+    instagramUsername?: string;
+
+    @IsOptional()
+    @IsString()
+    phoneNumber?: string;
 }

@@ -8,12 +8,12 @@ export class CrushController {
     constructor(private crushService: CrushService) { }
 
     @Post(':userId')
-    addCrush(@Param('userId') userId: string, @Req() req) {
+    addCrush(@Param('userId') userId: string, @Req() req: any) {
         return this.crushService.addCrush(req.user.id, userId);
     }
 
     @Delete(':userId')
-    removeCrush(@Param('userId') userId: string, @Req() req) {
+    removeCrush(@Param('userId') userId: string, @Req() req: any) {
         return this.crushService.removeCrush(req.user.id, userId);
     }
 }

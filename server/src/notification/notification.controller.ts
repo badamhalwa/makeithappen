@@ -8,7 +8,7 @@ export class NotificationController {
     constructor(private notificationService: NotificationService) { }
 
     @Get()
-    getNotifications(@Req() req) {
+    getNotifications(@Req() req: any) {
         return this.notificationService.getNotifications(req.user.id);
     }
 }

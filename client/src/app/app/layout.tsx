@@ -1,18 +1,24 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+    const [isMounted, setIsMounted] = useState(false);
     const router = useRouter();
     const token = useAuthStore((state) => state.token);
 
     useEffect(() => {
-        if (!token) {
+        setIsMounted(true);
+    }, []);
+
+    useEffect(() => {
+        if (isMounted && !token) {
             router.push('/auth/login');
         }
-    }, [token, router]);
+    }, [isMounted, token, router]);
 
+    if (!isMounted) return null; // Avoid hydration mismatch or premature redirect
     if (!token) return null;
 
     return (

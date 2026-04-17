@@ -2,6 +2,8 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
+import { Send } from 'lucide-react';
+import { API_URL } from '@/lib/config';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { io, Socket } from 'socket.io-client';
@@ -22,7 +24,7 @@ export default function ChatPage() {
         fetchHistory();
 
         // Socket
-        const newSocket = io('http://localhost:3001', {
+        const newSocket = io(API_URL, {
             transports: ['websocket'], // force websocket
         });
         setSocket(newSocket);
@@ -43,7 +45,7 @@ export default function ChatPage() {
 
     const fetchHistory = async () => {
         try {
-            const res = await axios.get(`http://localhost:3001/chat/${matchId}`, {
+            const res = await axios.get(`${API_URL}/chat/${matchId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setMessages(res.data);
